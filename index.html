@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ернар & Аружан Тойына Шақыру!</title>
+    <style>
+        /* Сброс стилей и переменные */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary-color: #d4af37; /* Алтын түс */
+            --bg-color: #fffaf0; /* Жылы піл сүйегі түсі */
+            --text-color: #2c2c2c;
+            --accent-color: #b22222; /* Қызыл екпін */
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Контейнер адаптирован под мобильные телефоны */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            padding: 30px 20px;
+            text-align: center;
+            border-left: 4px solid var(--primary-color);
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .ornament {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin: 15px 0;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-family: 'Times New Roman', serif;
+            color: var(--text-color);
+            margin-bottom: 5px;
+            font-weight: 400;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        /* Место для вашего смешного фото */
+        .photo-container {
+            width: 100%;
+            height: 350px;
+            background-color: #eaeaea;
+            border: 3px double var(--primary-color);
+            border-radius: 12px;
+            margin: 25px 0;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder-text {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* Блок с фейковыми деталями */
+        .details-box {
+            background: #fdfaf4;
+            border: 1px dashed var(--primary-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .date {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .location {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        /* Кнопки опроса */
+        .rsvp-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .rsvp-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid var(--primary-color);
+            border-radius: 25px;
+            background: transparent;
+            font-family: 'Georgia', serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-accept {
+            background: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-accept:hover {
+            background: #bd9a2d;
+        }
+
+        .btn-decline {
+            color: var(--text-color);
+        }
+
+        /* Окно реакции на нажатие */
+        #reaction-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            border-radius: 8px;
+            font-weight: bold;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="subtitle">Тойға шақыру</div>
+    <div class="ornament">✦ ⚜ ✦</div>
+
+    <h1>Ернар & Аружан</h1>
+    <h2>Үйлену тойы</h2>
+
+    <p style="font-size: 16px; font-style: italic; color: #555; padding: 0 10px;">
+        Құрметті достар! Сүйікті жандардың бас қосу салтанатына, махаббат мерекесіне сіздерді шын жүректен шақырамыз!
+    </p>
+
+    <div class="photo-container">
+        <img src="img.png" alt="Ернар & Аружан" onerror="this.style.display='none';">
+<!--        <div class="photo-placeholder-text">-->
+<!--            📸 [Осы жерге өзіңіздің ең күлкілі суретіңізді қойыңыз]<br>-->
+<!--            <span style="font-size: 11px; color: #999;">(Файл атауы "funny-photo.jpg" болуы керек)</span>-->
+<!--        </div>-->
+    </div>
+
+    <div class="details-box">
+        <div class="date">📅 32 Тамыз, 2026 жыл</div>
+        <div class="location"><strong>Мекен-жайы:</strong> "MarMar" салтанат сарайы</div>
+        <div class="location" style="font-size: 14px; color: #666; margin-top: 5px;">Алматы қаласы, Көкбазар жағы</div>
+    </div>
+
+    <div class="rsvp-section">
+        <div class="rsvp-title">Тойға келесіз бе?</div>
+
+        <button class="btn btn-accept" onclick="respond('accept')">Әрине, міндетті түрде барамын! </button>
+        <button class="btn btn-decline" onclick="respond('decline')">Өкінішке орай бара алмаймын.</button>
+
+        <div id="reaction-message"></div>
+    </div>
+
+    <footer>
+        Махаббатпен, Ернар пен Аружан! © 2026
+    </footer>
+</div>
+
+<script>
+    function respond(type) {
+        const messageDiv = document.getElementById('reaction-message');
+        messageDiv.style.display = 'block';
+
+        if (type === 'accept') {
+            messageDiv.innerHTML = "🎉 Керемет! Костюм дайындай беріңіз!";
+        } else if (type === 'funny') {
+            messageDiv.innerHTML = "🍛 Палау міндетті түрде болады! Тіпті үйге алып кетуге де салып береміз. Күтеміз!";
+        } else if (type === 'decline') {
+            messageDiv.innerHTML = "😱 Жауабыңызға рахмет!";
+        }
+    }
+</script>
+</body>
+</html>
