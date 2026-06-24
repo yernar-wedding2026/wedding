@@ -1,247 +1,360 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ернар & Аружан Тойына Шақыру!</title>
-    <style>
-        /* Сброс стилей и переменные */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Еламан & Баян — Үйлену тойына шақыру</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Marck+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e9;
+    --card:#fffdfa;
+    --ink:#4a4036;
+    --muted:#8c7d6b;
+    --gold:#b89b6e;
+    --gold-d:#9c8254;
+    --line:#e3d8c6;
+    --accent:#a8b89a; /* мягкий ботанический зелёный */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  .script{font-family:'Marck Script',cursive;font-weight:400}
+  .serif{font-family:'Cormorant Garamond',serif}
 
-        :root {
-            --primary-color: #d4af37; /* Алтын түс */
-            --bg-color: #fffaf0; /* Жылы піл сүйегі түсі */
-            --text-color: #2c2c2c;
-            --accent-color: #b22222; /* Қызыл екпін */
-            --card-bg: #ffffff;
-        }
+  /* фоновые ботанические штрихи */
+  .leaf{position:absolute;opacity:.35;pointer-events:none;z-index:0}
 
-        body {
-            font-family: 'Georgia', serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+  section{position:relative;z-index:1;padding:70px 22px;text-align:center}
+  .wrap{max-width:680px;margin:0 auto;position:relative;z-index:2}
 
-        /* Контейнер адаптирован под мобильные телефоны */
-        .container {
-            width: 100%;
-            max-width: 450px;
-            background: var(--card-bg);
-            min-height: 100vh;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
-            padding: 30px 20px;
-            text-align: center;
-            border-left: 4px solid var(--primary-color);
-            border-right: 4px solid var(--primary-color);
-        }
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto;max-width:240px}
+  .divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .divider svg{width:26px;height:26px;color:var(--gold)}
 
-        .ornament {
-            font-size: 24px;
-            color: var(--primary-color);
-            margin: 15px 0;
-        }
+  .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--muted);font-weight:500}
 
-        h1 {
-            font-size: 32px;
-            font-family: 'Times New Roman', serif;
-            color: var(--text-color);
-            margin-bottom: 5px;
-            font-weight: 400;
-        }
+  /* HERO */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(255,255,255,.6), transparent 55%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .hero .names{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(46px,13vw,104px);
+    line-height:1.02;color:var(--ink);font-weight:500;letter-spacing:.02em;
+  }
+  .hero .amp{font-family:'Marck Script',cursive;color:var(--gold);display:block;font-size:.62em;margin:6px 0}
+  .hero .sub{margin-top:22px;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .hero .date-badge{margin-top:30px;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold-d);letter-spacing:.18em}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:11px;letter-spacing:.25em;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
 
-        h2 {
-            font-size: 22px;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            font-style: italic;
-        }
+  /* музыка */
+  .music{
+    position:fixed;top:16px;right:16px;z-index:50;
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);color:var(--gold-d);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(120,100,70,.15);
+    transition:.25s;
+  }
+  .music:hover{transform:scale(1.06)}
+  .music svg{width:20px;height:20px}
+  .music .bar{transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+  .music.paused .bar{animation-play-state:paused}
+  .music .bar:nth-child(2){animation-delay:.2s}
+  .music .bar:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 
-        .subtitle {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #777;
-            margin-bottom: 10px;
-        }
+  h2.title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,6vw,42px);font-weight:500;color:var(--ink);margin-bottom:6px}
+  .lead{font-size:15px;color:var(--ink);max-width:560px;margin:0 auto;font-weight:300}
+  .lead strong{font-weight:500;color:var(--gold-d)}
 
-        /* Место для вашего смешного фото */
-        .photo-container {
-            width: 100%;
-            height: 350px;
-            background-color: #eaeaea;
-            border: 3px double var(--primary-color);
-            border-radius: 12px;
-            margin: 25px 0;
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:34px 26px;box-shadow:0 14px 40px rgba(120,100,70,.08);
+  }
 
-        .photo-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+  /* хозяева */
+  .hosts .name{font-family:'Marck Script',cursive;font-size:34px;color:var(--gold-d);line-height:1.3}
 
-        .photo-placeholder-text {
-            color: #666;
-            font-size: 14px;
-            font-style: italic;
-            padding: 20px;
-        }
+  /* календарь */
+  .cal{max-width:340px;margin:0 auto}
+  .cal .mon{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.1em;color:var(--gold-d);margin-bottom:14px}
+  .cal table{width:100%;border-collapse:collapse}
+  .cal th{font-size:11px;color:var(--muted);font-weight:600;padding:8px 0;text-transform:uppercase;letter-spacing:.05em}
+  .cal td{font-size:14px;padding:9px 0;color:var(--ink);font-weight:300}
+  .cal td.wknd{color:var(--gold)}
+  .cal td.day-pick{position:relative;font-weight:600;color:#fff}
+  .cal td.day-pick::before{
+    content:"";position:absolute;inset:50% auto auto 50%;width:36px;height:36px;
+    transform:translate(-50%,-50%);background:var(--gold);border-radius:50%;z-index:-1;
+    box-shadow:0 6px 14px rgba(184,155,110,.5);
+  }
+  .cal td.day-pick span{position:relative;z-index:2}
 
-        /* Блок с фейковыми деталями */
-        .details-box {
-            background: #fdfaf4;
-            border: 1px dashed var(--primary-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin: 25px 0;
-        }
+  /* детали события */
+  .info-row{display:flex;flex-direction:column;gap:4px;padding:20px 0}
+  .info-row + .info-row{border-top:1px solid var(--line)}
+  .info-row .lbl{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .info-row .val{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink)}
+  .info-row .val small{display:block;font-family:'Montserrat';font-size:13px;color:var(--muted);font-weight:300;letter-spacing:normal;margin-top:2px}
 
-        .date {
-            font-size: 20px;
-            font-weight: bold;
-            color: var(--accent-color);
-            margin-bottom: 10px;
-        }
+  /* таймер */
+  .count{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .count .box{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:74px;padding:16px 8px}
+  .count .num{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold-d);line-height:1}
+  .count .cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 
-        .location {
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;margin-top:8px;
+    background:var(--gold);color:#fff;text-decoration:none;border:none;cursor:pointer;
+    padding:14px 30px;border-radius:40px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+    box-shadow:0 10px 24px rgba(184,155,110,.35);transition:.25s;
+  }
+  .btn:hover{background:var(--gold-d);transform:translateY(-2px)}
+  .btn svg{width:17px;height:17px}
 
-        /* Кнопки опроса */
-        .rsvp-section {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
+  /* форма */
+  form{max-width:440px;margin:18px auto 0;text-align:left}
+  form label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  form input,form select,form textarea{
+    width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+    font-family:'Montserrat';font-size:14px;color:var(--ink);outline:none;transition:.2s;
+  }
+  form input:focus,form select:focus,form textarea:focus{border-color:var(--gold)}
+  .seg{display:flex;gap:10px;margin-top:6px}
+  .seg label{flex:1;margin:0;cursor:pointer}
+  .seg input{display:none}
+  .seg span{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink);background:var(--card);transition:.2s;text-transform:none;letter-spacing:normal}
+  .seg input:checked + span{background:var(--gold);color:#fff;border-color:var(--gold)}
+  form .btn{width:100%;justify-content:center;margin-top:24px}
+  .thanks{display:none;margin-top:18px;color:var(--gold-d);font-family:'Cormorant Garamond',serif;font-size:22px}
 
-        .rsvp-title {
-            font-size: 18px;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
+  footer{padding:40px 22px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.1em}
+  footer .script{font-size:26px;color:var(--gold-d);display:block;margin-bottom:8px}
 
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid var(--primary-color);
-            border-radius: 25px;
-            background: transparent;
-            font-family: 'Georgia', serif;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-accept {
-            background: var(--primary-color);
-            color: white;
-            font-weight: bold;
-        }
-
-        .btn-accept:hover {
-            background: #bd9a2d;
-        }
-
-        .btn-decline {
-            color: var(--text-color);
-        }
-
-        /* Окно реакции на нажатие */
-        #reaction-message {
-            display: none;
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #fff3cd;
-            border: 1px solid #ffeeba;
-            color: #856404;
-            border-radius: 8px;
-            font-weight: bold;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        footer {
-            margin-top: 40px;
-            font-size: 12px;
-            color: #aaa;
-        }
-    </style>
+  .fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .fade.in{opacity:1;transform:none}
+</style>
 </head>
 <body>
 
-<div class="container">
-    <div class="subtitle">Тойға шақыру</div>
-    <div class="ornament">✦ ⚜ ✦</div>
+<!-- музыка -->
+<button class="music paused" id="musicBtn" aria-label="Музыка">
+  <svg viewBox="0 0 24 24" id="musicIcon"><g fill="currentColor">
+    <rect class="bar" x="4"  y="6" width="3" height="12" rx="1.5"></rect>
+    <rect class="bar" x="10" y="6" width="3" height="12" rx="1.5"></rect>
+    <rect class="bar" x="16" y="6" width="3" height="12" rx="1.5"></rect>
+  </g></svg>
+</button>
+<audio id="audio" loop="" preload="none">
+  <source src="https://tyrasoft.kz/uploads/audio/audio_1766864525634_tykt.mp3" type="audio/mpeg">
+</audio>
 
-    <h1>Ернар & Аружан</h1>
-    <h2>Үйлену тойы</h2>
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <svg class="leaf" style="top:-30px;left:-40px;width:260px" viewBox="0 0 200 200" fill="none"><path d="M30 170C30 90 90 30 170 30" stroke="#cdbf9b" stroke-width="2"/><path d="M60 150c-10-30 0-60 30-70M95 120c-25 5-40 25-40 50M120 95c-20 0-45 20-50 45" stroke="#bcae8a" stroke-width="2" stroke-linecap="round"/><ellipse cx="150" cy="55" rx="14" ry="7" transform="rotate(-40 150 55)" fill="#c9bd97"/><ellipse cx="125" cy="80" rx="12" ry="6" transform="rotate(-40 125 80)" fill="#cdbf9b"/></svg>
+  <svg class="leaf" style="bottom:-30px;right:-40px;width:260px;transform:scaleX(-1)" viewBox="0 0 200 200" fill="none"><path d="M30 170C30 90 90 30 170 30" stroke="#cdbf9b" stroke-width="2"/><path d="M60 150c-10-30 0-60 30-70M95 120c-25 5-40 25-40 50M120 95c-20 0-45 20-50 45" stroke="#bcae8a" stroke-width="2" stroke-linecap="round"/><ellipse cx="150" cy="55" rx="14" ry="7" transform="rotate(-40 150 55)" fill="#c9bd97"/><ellipse cx="125" cy="80" rx="12" ry="6" transform="rotate(-40 125 80)" fill="#cdbf9b"/></svg>
 
-    <p style="font-size: 16px; font-style: italic; color: #555; padding: 0 10px;">
-        Құрметті достар! Сүйікті жандардың бас қосу салтанатына, махаббат мерекесіне сіздерді шын жүректен шақырамыз!
+  <div class="wrap">
+    <p class="eyebrow">Үйлену тойына шақыру</p>
+    <div class="divider"><span></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-9C1 8.8 2.7 5 6.3 5 8.6 5 10 6.6 12 9c2-2.4 3.4-4 5.7-4C21.3 5 23 8.8 21.3 12 19 16.4 12 21 12 21z"/></svg><span></span></div>
+    <h1 class="names">Еламан<span class="amp">&amp;</span>Баян</h1>
+    <p class="sub">12 . 09 . 2026</p>
+    <div class="date-badge">Талдықорған</div>
+  </div>
+  <div class="scroll-hint">төмен қарай ↓</div>
+</section>
+
+<!-- ===== ШАҚЫРУ ===== -->
+<section>
+  <div class="wrap card fade">
+    <p class="eyebrow">Құрметті қонақтар!</p>
+    <div class="divider"><span></span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg><span></span></div>
+    <p class="lead">
+      Сіздерді сүйікті балаларымыз <strong>Еламан</strong> мен <strong>Баян</strong>ның
+      <strong>шаңырақ көтеру</strong> салтанатына арналған ақ дастарханымыздың
+      қадірлі қонағы болуға шақырамыз!
     </p>
+    <div class="divider"><span></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-9C1 8.8 2.7 5 6.3 5 8.6 5 10 6.6 12 9c2-2.4 3.4-4 5.7-4C21.3 5 23 8.8 21.3 12 19 16.4 12 21 12 21z"/></svg><span></span></div>
+    <p class="eyebrow" style="margin-bottom:10px">Той иелері</p>
+    <div class="hosts"><div class="name">Айдын &amp; Жанар</div></div>
+  </div>
+</section>
 
-    <div class="photo-container">
-        <img src="img.png" alt="Ернар & Аружан" onerror="this.style.display='none';">
-<!--        <div class="photo-placeholder-text">-->
-<!--            📸 [Осы жерге өзіңіздің ең күлкілі суретіңізді қойыңыз]<br>-->
-<!--            <span style="font-size: 11px; color: #999;">(Файл атауы "funny-photo.jpg" болуы керек)</span>-->
-<!--        </div>-->
+<!-- ===== КАЛЕНДАРЬ ===== -->
+<section>
+  <div class="wrap fade">
+    <h2 class="title">Тойдың күні</h2>
+    <p class="lead" style="margin-bottom:24px">Бұл күнді ұмытпауыңызды сұраймыз</p>
+    <div class="card cal">
+      <div class="mon">Қыркүйек 2026</div>
+      <table id="calTable">
+        <thead><tr><th>Дс</th><th>Сс</th><th>Ср</th><th>Бс</th><th>Жм</th><th>Сб</th><th>Жс</th></tr></thead>
+        <tbody id="calBody"></tbody>
+      </table>
     </div>
+  </div>
+</section>
 
-    <div class="details-box">
-        <div class="date">📅 32 Тамыз, 2026 жыл</div>
-        <div class="location"><strong>Мекен-жайы:</strong> "MarMar" салтанат сарайы</div>
-        <div class="location" style="font-size: 14px; color: #666; margin-top: 5px;">Алматы қаласы, Көкбазар жағы</div>
+<!-- ===== ДЕТАЛИ ===== -->
+<section>
+  <div class="wrap fade">
+    <h2 class="title">Той салтанаты</h2>
+    <div class="divider"><span></span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg><span></span></div>
+    <div class="card" style="text-align:center">
+      <div class="info-row">
+        <div class="lbl">Күні мен уақыты</div>
+        <div class="val">12 қыркүйек, 2026 жыл<small>сағат 18:00-де</small></div>
+      </div>
+      <div class="info-row">
+        <div class="lbl">Мекен-жайы</div>
+        <div class="val">«Daria» банкеттік залы<small>Талдықорған қаласы, Болашақ ықшамауданы, 21/1</small></div>
+      </div>
+      <a class="btn" href="https://2gis.kz/search/Daria%20Болашақ%2021%2F1%20Талдықорған" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>
+        Картадан қарау
+      </a>
     </div>
+  </div>
+</section>
 
-    <div class="rsvp-section">
-        <div class="rsvp-title">Тойға келесіз бе?</div>
-
-        <button class="btn btn-accept" onclick="respond('accept')">Әрине, міндетті түрде барамын! </button>
-        <button class="btn btn-decline" onclick="respond('decline')">Өкінішке орай бара алмаймын.</button>
-
-        <div id="reaction-message"></div>
+<!-- ===== ТАЙМЕР ===== -->
+<section>
+  <div class="wrap fade">
+    <h2 class="title">Тойға дейін қалды</h2>
+    <div class="count" id="count">
+      <div class="box"><div class="num" id="d">0</div><div class="cap">Күн</div></div>
+      <div class="box"><div class="num" id="h">0</div><div class="cap">Сағат</div></div>
+      <div class="box"><div class="num" id="m">0</div><div class="cap">Минут</div></div>
+      <div class="box"><div class="num" id="s">0</div><div class="cap">Секунд</div></div>
     </div>
+  </div>
+</section>
 
-    <footer>
-        Махаббатпен, Ернар пен Аружан! © 2026
-    </footer>
-</div>
+<!-- ===== RSVP ===== -->
+<section>
+  <div class="wrap card fade">
+    <h2 class="title">Қатысуыңызды растаңыз</h2>
+    <p class="lead">Тойымызға келе аласыз ба? Өтінеміз, төмендегі форманы толтырыңыз.</p>
+    <form id="rsvp">
+      <label for="fio">Аты-жөніңіз</label>
+      <input id="fio" name="fio" type="text" placeholder="Есіміңізді жазыңыз" required>
+
+      <label>Тойға қатысасыз ба?</label>
+      <div class="seg">
+        <label><input type="radio" name="come" value="Иә" required><span>Иә, қуанышпен 💛</span></label>
+        <label><input type="radio" name="come" value="Жоқ"><span>Өкінішке орай, жоқ</span></label>
+      </div>
+
+      <label for="guests">Қанша адам боласыздар?</label>
+      <select id="guests" name="guests">
+        <option>1 адам</option><option>2 адам</option><option>3 адам</option><option>4 адам</option><option>5 және одан көп</option>
+      </select>
+
+      <label for="wish">Тілек / ескерту (қаласаңыз)</label>
+      <textarea id="wish" name="wish" rows="3" placeholder="Тамаққа қатысты ескерту немесе жылы тілегіңіз"></textarea>
+
+      <button class="btn" type="submit">Жіберу</button>
+    </form>
+    <div class="thanks" id="thanks">Рахмет! Жауабыңыз қабылданды 🤍 Тойда көріскенше!</div>
+  </div>
+</section>
+
+<footer>
+  <span class="script">Еламан &amp; Баян</span>
+  12.09.2026 · Талдықорған · «Daria» банкеттік залы
+</footer>
 
 <script>
-    function respond(type) {
-        const messageDiv = document.getElementById('reaction-message');
-        messageDiv.style.display = 'block';
+/* ===== Календарь: Қыркүйек 2026, 12-сі белгіленген ===== */
+(function(){
+  const body=document.getElementById('calBody');
+  const year=2026, month=8, pick=12; // month 8 = сентябрь (0-based)
+  const first=new Date(year,month,1).getDay();         // 0=вс
+  const startOffset=(first+6)%7;                        // неделя с понедельника
+  const days=new Date(year,month+1,0).getDate();
+  let html='', cell=0, row='<tr>';
+  for(let i=0;i<startOffset;i++){row+='<td></td>';cell++;}
+  for(let d=1;d<=days;d++){
+    const dow=(startOffset+d-1)%7;
+    const wknd=(dow===5||dow===6)?' wknd':'';
+    if(d===pick) row+='<td class="day-pick"><span>'+d+'</span></td>';
+    else row+='<td class="'+wknd.trim()+'">'+d+'</td>';
+    cell++;
+    if(cell%7===0){row+='</tr>';html+=row;row='<tr>';}
+  }
+  if(cell%7!==0){while(cell%7!==0){row+='<td></td>';cell++;}row+='</tr>';html+=row;}
+  body.innerHTML=html;
+})();
 
-        if (type === 'accept') {
-            messageDiv.innerHTML = "🎉 Керемет! Костюм дайындай беріңіз!";
-        } else if (type === 'funny') {
-            messageDiv.innerHTML = "🍛 Палау міндетті түрде болады! Тіпті үйге алып кетуге де салып береміз. Күтеміз!";
-        } else if (type === 'decline') {
-            messageDiv.innerHTML = "😱 Жауабыңызға рахмет!";
-        }
+/* ===== Обратный отсчёт до 12.09.2026 18:00 (Алматы UTC+5) ===== */
+(function(){
+  const target=new Date('2026-09-12T18:00:00+05:00').getTime();
+  const el={d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+  function tick(){
+    let diff=target-Date.now();
+    if(diff<0)diff=0;
+    const dd=Math.floor(diff/86400000);
+    const hh=Math.floor(diff%86400000/3600000);
+    const mm=Math.floor(diff%3600000/60000);
+    const ss=Math.floor(diff%60000/1000);
+    el.d.textContent=dd; el.h.textContent=hh; el.m.textContent=mm; el.s.textContent=ss;
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ===== Музыка ===== */
+(function(){
+  const btn=document.getElementById('musicBtn'), audio=document.getElementById('audio');
+  btn.addEventListener('click',function(){
+    if(!audio.src && !audio.querySelector('source[src]:not([src=""])')){
+      // музыка не задана — просто переключаем индикатор
     }
+    if(audio.paused){ audio.play().catch(()=>{}); btn.classList.remove('paused'); }
+    else { audio.pause(); btn.classList.add('paused'); }
+  });
+})();
+
+/* ===== Автоплей при первом клике по сайту ===== */
+document.addEventListener('click', function() {
+  const audio = document.getElementById('audio');
+  const btn = document.getElementById('musicBtn');
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      btn.classList.remove('paused');
+    }).catch(e => console.log("Автоплей заблокирован браузером"));
+  }
+}, { once: true }); // { once: true } значит, что код сработает только 1 раз при самом первом клике
+
+/* ===== Появление секций ===== */
+(function(){
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
+  document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+})();
+
+/* ===== Форма (демо) ===== */
+document.getElementById('rsvp').addEventListener('submit',function(e){
+  e.preventDefault();
+  this.style.display='none';
+  document.getElementById('thanks').style.display='block';
+  /* Для реальной отправки подключите Tilda-форму, Google Forms или Telegram-бот */
+});
+
+
 </script>
 </body>
 </html>
